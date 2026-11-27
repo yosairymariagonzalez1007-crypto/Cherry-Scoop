@@ -1,25 +1,159 @@
-<<<<<<< HEAD
-# Cherry Scoop — A little scoop of happiness
+# 🍒 Cherry Scoop
+### A little scoop of happiness
 
-Tienda web full-stack: React + Vite (frontend), Node + Express + Mongoose + MongoDB (backend), JWT + Bcrypt, Docker Compose, Jest + Supertest.
+Cherry Scoop es una tienda web de helados desarrollada como proyecto full-stack. Su objetivo es ofrecer una experiencia digital atractiva y sencilla para explorar productos, descubrir diferentes sabores y gestionar el catálogo de la tienda. El proyecto combina una interfaz moderna con una API REST, autenticación y almacenamiento de datos, utilizando tecnologías del ecosistema JavaScript.
 
-## Con Docker
-1. `cp .env.example .env` y cambia JWT_SECRET y la clave del admin.
-2. `docker compose up --build`
-3. En otra terminal: `docker compose exec backend npm run seed` (carga categorías, productos y el usuario admin).
-4. Abre http://localhost:3000
+---
 
-## Sin Docker (desarrollo)
-- Backend: `cd backend && cp .env.example .env && npm install && npm run seed && npm run dev`
-- Frontend: `cd frontend && npm install && npm run dev` (http://localhost:5173, proxy a :4000)
-- Pruebas: `cd backend && npm test` (necesita MongoDB en MONGO_URI_TEST)
+## ✨ Características
 
-## Fotos
-Pon tus fotos reales en `frontend/public/images/`. Nombres que usa el seed:
-hero, artesanal, nosotros, vainilla-clasica, fresa-cereza, chocolate-fudge, menta-chip, mango-tropical, cherry-sundae, banana-split, batida-vainilla, batida-chocolate, brownie-helado, galleta-crema, limon-cremoso (todas .jpg).
-Si falta una foto se muestra un marcador. Los productos nuevos del admin usan la ruta que escribas en "Imagen".
+- Catálogo de helados y productos.
+- Organización de productos por categorías.
+- Presentación visual de sabores y productos.
+- Panel de administración para gestionar el catálogo.
+- Autenticación de usuarios mediante JWT.
+- Protección de contraseñas con Bcrypt.
+- API REST para la comunicación entre frontend y backend.
+- Base de datos MongoDB.
+- Contenedores Docker para ejecutar la aplicación.
+- Pruebas automatizadas del backend.
 
-## Pendiente
-Reseñas (el modelo existe, falta la interfaz), subida de imágenes desde el admin, pasarela de pago, edición de productos existentes y estadísticas del dashboard.
-=======
+## 🎨 Diseño
 
+Cherry Scoop utiliza una identidad visual inspirada en una heladería moderna, con una estética dulce, juvenil y atractiva.
+La experiencia está enfocada en presentar los productos de forma visual, facilitar la navegación y mantener una interfaz intuitiva.
+
+## 🛠️ Tecnologías utilizadas
+
+### Frontend
+- React
+- Vite
+- JavaScript
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- Bcrypt
+
+### Herramientas y pruebas
+- Docker
+- Docker Compose
+- Jest
+- Supertest
+- Git y GitHub
+
+## 📁 Estructura del proyecto
+
+```text
+Cherry-Scoop/
+│
+├── backend/
+│   ├── src/
+│   ├── package.json
+│   └── .env.example
+│
+├── frontend/
+│   ├── public/
+│   │   └── images/
+│   ├── src/
+│   └── package.json
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## 🚀 Instalación y ejecución
+
+### Requisitos
+
+- Node.js
+- npm
+- MongoDB (para ejecución local)
+- Docker Desktop (opcional)
+
+### Opción 1: Ejecutar con Docker
+
+### Opción 1: Ejecutar con Docker
+
+1. Configura las variables de entorno utilizando el archivo `.env.example`.
+2. Construye e inicia los servicios:
+
+```bash
+docker compose up --build
+```
+
+3. Carga los datos iniciales:
+
+```bash
+docker compose exec backend npm run seed
+```
+
+4. Accede a la aplicación en:
+
+http://localhost:3000
+
+### Opción 2: Ejecutar en desarrollo
+
+**Backend**
+
+```bash
+cd backend
+npm install
+```
+
+Crea el archivo `.env` a partir de `backend/.env.example` y configura sus variables.
+
+Después ejecuta:
+
+```bash
+npm run seed
+npm run dev
+```
+
+**Frontend**
+
+En otra terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+La aplicación estará disponible en:
+http://localhost:5173
+
+
+El frontend utiliza el proxy configurado para comunicarse con el backend en el puerto 4000.
+
+## 🧪 Pruebas
+
+Para ejecutar las pruebas automatizadas del backend:
+
+```bash
+cd backend
+npm test
+```
+
+Es necesario configurar `MONGO_URI_TEST` con una base de datos de prueba.
+
+## 🔐 Seguridad
+
+- Las contraseñas se protegen utilizando Bcrypt.
+- La autenticación utiliza JSON Web Tokens.
+- Las rutas administrativas cuentan con protección de acceso.
+- Las credenciales y secretos se configuran mediante variables de entorno.
+
+----
+
+## 👩‍💻 Autora
+
+Proyecto desarrollado por **Yosairy Almonte**.
+
+**Cherry Scoop — A little scoop of happiness.** 🍒
