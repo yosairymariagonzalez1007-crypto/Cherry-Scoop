@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cherry Scoop — A little scoop of happiness
 
 Tienda web full-stack: React + Vite (frontend), Node + Express + Mongoose + MongoDB (backend), JWT + Bcrypt, Docker Compose, Jest + Supertest.
@@ -20,3 +21,5 @@ Si falta una foto se muestra un marcador. Los productos nuevos del admin usan la
 
 ## Pendiente
 Reseñas (el modelo existe, falta la interfaz), subida de imágenes desde el admin, pasarela de pago, edición de productos existentes y estadísticas del dashboard.
+=======
+
