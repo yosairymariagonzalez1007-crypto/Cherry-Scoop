@@ -1,0 +1,23 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+      MONGO_URI: mongodb://mongo:27017/cherryscoop
+      JWT_SECRET: my-heladeria-cherry-scoop-2026
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@cherryscoop.com}
+      ADMIN_PASSWORD: Admin1234!
+    depends_on: [mongo]
+    ports: ["4000:4000"]
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [backend]
+    ports: ["3000:80"]
+volumes:
+  mongo-data:

@@ -1,0 +1,44 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/Cart.jsx';
+import { money, SIZE, PRES } from '../utils/format.js';
+const FL = [['Vainilla', '#F3DFA8'], ['Fresa y cereza', '#E58C9A'], ['Chocolate', '#6b4333'], ['Menta chip', '#A9D9B5'], ['Mango', '#F2B84B'], ['Galleta y crema', '#E5D3B8']];
+const TP = ['Chispas de colores', 'Nueces', 'Cerezas extra', 'Galleta triturada', 'Malvaviscos'], SA = ['Fudge', 'Caramelo', 'Cereza'];
+export default function Customizer() {
+  const { add } = useCart();
+  const [o, setO] = useState({ pres: 0, size: 1, extra: 0, fl: [], tp: [], sa: [] }), [msg, setMsg] = useState('');
+  const price = SIZE[o.size][1] + PRES[o.pres][1] + o.extra * 60 + o.tp.length * 30 + o.sa.length * 25;
+  const pick = (k, v) => setO((s) => ({ ...s, [k]: v, ...(k === 'extra' ? { fl: s.fl.slice(-(v + 1)) } : {}) }));
+  const tog = (k, v, max) => setO((s) => { let a = s[k].includes(v) ? s[k].filter((x) => x !== v) : [...s[k], v]; if (max && a.length > max) a = a.slice(-max); return { ...s, [k]: a }; });
+  const names = o.fl.map((i) => FL[i][0]);
+  const desc = `${PRES[o.pres][0]} ${SIZE[o.size][0].toLowerCase()}, ${o.extra + 1} ${o.extra ? 'bolas' : 'bola'}: ${names.join(', ')}` + (o.tp.length ? ` · ${o.tp.map((i) => TP[i]).join(', ')}` : '') + (o.sa.length ? ` · salsa de ${o.sa.map((i) => SA[i].toLowerCase()).join(' y ')}` : '');
+  const Group = ({ t, children }) => <div className="ctrl"><b>{t}</b><div className="opts">{children}</div></div>;
+  const Chip = ({ on, f, children }) => <button className="chip" aria-pressed={on} onClick={f}>{children}</button>;
+  const submit = () => {
+    if (!o.fl.length) return setMsg('Elige al menos un sabor para continuar.');
+    setMsg('');
+    add({ key: `c-${JSON.stringify(o)}`, name: 'Helado personalizado', desc, price, custom: { size: o.size, pres: o.pres, extra: o.extra, toppings: o.tp.map((i) => TP[i]), sauces: o.sa.map((i) => SA[i]) } });
+  };
+  return (
+    <section className="sec in">
+      <h1>Personaliza tu helado</h1>
+      <div className="two">
+        <div>
+          <Group t="Presentación">{PRES.map(([n], i) => <Chip key={n} on={o.pres === i} f={() => pick('pres', i)}>{n}</Chip>)}</Group>
+          <Group t="Tamaño">{SIZE.map(([n], i) => <Chip key={n} on={o.size === i} f={() => pick('size', i)}>{n}</Chip>)}</Group>
+          <Group t="Cantidad de bolas">{[1, 2, 3].map((n, i) => <Chip key={n} on={o.extra === i} f={() => pick('extra', i)}>{n}</Chip>)}</Group>
+          <Group t={`Sabores (hasta ${o.extra + 1})`}>{FL.map(([n], i) => <Chip key={n} on={o.fl.includes(i)} f={() => tog('fl', i, o.extra + 1)}>{n}</Chip>)}</Group>
+          <Group t="Toppings (+RD$ 30 c/u)">{TP.map((n, i) => <Chip key={n} on={o.tp.includes(i)} f={() => tog('tp', i)}>{n}</Chip>)}</Group>
+          <Group t="Salsas (+RD$ 25 c/u)">{SA.map((n, i) => <Chip key={n} on={o.sa.includes(i)} f={() => tog('sa', i)}>{n}</Chip>)}</Group>
+        </div>
+        <div className="sum">
+          <div className="cone" aria-hidden="true"><u />{(o.fl.length ? o.fl : [null]).map((f, i, a) => <i key={i} style={{ bottom: 70 + (a.length - 1 - i) * 34, background: f === null ? '#F6EAD5' : FL[f][1] }} />)}</div>
+          <p>{o.fl.length ? desc : 'Elige tus sabores para ver el resumen.'}</p>
+          <p className="price" style={{ fontSize: '2rem' }}>{money(price)}</p>
+          {msg && <p className="err" role="alert">{msg}</p>}
+          <button className="btn" onClick={submit}>Agregar al carrito</button> <Link className="btn alt" to="/carrito">Ir al carrito</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
