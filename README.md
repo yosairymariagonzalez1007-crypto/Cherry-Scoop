@@ -14,7 +14,7 @@ Cherry Scoop es una tienda web de helados desarrollada como proyecto full-stack.
 - Autenticación de usuarios mediante JWT.
 - Protección de contraseñas con Bcrypt.
 - API REST para la comunicación entre frontend y backend.
-- Base de datos MongoDB.
+- Almancenamiento de datos MongoDB.
 - Contenedores Docker para ejecutar la aplicación.
 - Pruebas automatizadas del backend.
 
@@ -30,6 +30,9 @@ La experiencia está enfocada en presentar los productos de forma visual, facili
 - Vite
 - JavaScript
 - CSS
+- React Router
+- Axios  
+- Framer Motion 
 
 ### Backend
 - Node.js
@@ -38,6 +41,8 @@ La experiencia está enfocada en presentar los productos de forma visual, facili
 - Mongoose
 - JSON Web Token (JWT)
 - Bcrypt
+- CORS
+- dotenv
 
 ### Herramientas y pruebas
 - Docker
@@ -72,12 +77,45 @@ Cherry-Scoop/
 
 ### Requisitos
 
-- Node.js
-- npm
-- MongoDB (para ejecución local)
-- Docker Desktop (opcional)
+- Docker Desktop
+- Docker Compose
 
-### Opción 1: Ejecutar con Docker
+### Ejecutar con Docker
+
+1. Clona el repositorio.
+2. Crea el archivo `.env` tomando como referencia `.env.example`.
+3. Configura las variables de entorno.
+4. Construye e inicia los contenedores:
+
+```bash
+docker compose up -d --build
+```
+
+5. Comprueba el estado de los servicios:
+
+```bash
+docker compose ps
+```
+
+### Acceso a la aplicación
+
+- **Frontend:** http://localhost:8080
+- **Backend:** http://localhost:3000
+- **MongoDB:** puerto interno 27017 (no expuesto al host).
+
+### Detener los contenedores
+
+```bash
+docker compose down
+```
+
+### Detener los contenedores y eliminar los datos
+
+```bash
+docker compose down -v
+```
+
+**Importante:** este último comando elimina también el volumen de MongoDB y, por tanto, los datos almacenados.
 
 ### Opción 1: Ejecutar con Docker
 
