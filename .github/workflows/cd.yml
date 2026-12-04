@@ -20,9 +20,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - name: taskflow-api
+          - name: cherry-scoop-api
             context: ./backend
-          - name: taskflow-web
+          - name: cherry-scoop-web
             context: ./frontend
 
     steps:

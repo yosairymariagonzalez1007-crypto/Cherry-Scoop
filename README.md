@@ -1,9 +1,10 @@
 # Cherry Scoop
 ### A little scoop of happiness
 
-Cherry Scoop es una aplicación web de comercio electrónico enfocada en la venta de helados. Fue desarrollada como un proyecto full-stack con el objetivo de implementar una plataforma que permita a los usuarios explorar productos, consultar categorías, personalizar sus pedidos y gestionar sus cuentas.
+![CI](https://github.com/yosairymariagonzalez1007-crypto/Cherry-Scoop/actions/workflows/ci.yml/badge.svg?branch=main)
+![CD](https://github.com/yosairymariagonzalez1007-crypto/Cherry-Scoop/actions/workflows/cd.yml/badge.svg?branch=main)
 
-La aplicación cuenta con un frontend desarrollado en React y un backend basado en Node.js y Express, conectado a una base de datos MongoDB mediante Mongoose.
+Cherry Scoop es una aplicación web de comercio electrónico enfocada en la venta de helados. Fue desarrollada como un proyecto full-stack con el objetivo de implementar una plataforma que permita a los usuarios explorar productos, consultar categorías, personalizar sus pedidos y gestionar sus cuentas. La aplicación cuenta con un frontend desarrollado en React y un backend basado en Node.js y Express, conectado a una base de datos MongoDB mediante Mongoose.
 
 ## Características principales
 
@@ -53,11 +54,71 @@ La interfaz de Cherry Scoop está diseñada para facilitar la navegación y la e
 - Supertest
 - Git
 - GitHub
+- GitHub Actions
+- GitHub Container Registry
+
+## Integración y despliegue continuo (CI/CD)
+
+El proyecto utiliza GitHub Actions para automatizar la validación del código y la publicación de las imágenes Docker.
+
+### Integración continua (CI)
+
+El workflow `ci.yml` se ejecuta cuando se crea o actualiza un Pull Request dirigido a `main` y cuando se realiza un push a dicha rama.
+
+Durante la integración continua se ejecutan las siguientes validaciones:
+
+- **API:** instalación de dependencias, análisis de código con ESLint y ejecución de pruebas automatizadas.
+- **Frontend:** instalación de dependencias, análisis con ESLint, ejecución de pruebas y compilación de producción.
+- **Docker:** construcción de las imágenes mediante Docker Compose, después de completar correctamente las validaciones de API y frontend.
+
+Se utiliza Node.js 22 y caché de npm para optimizar las ejecuciones.
+
+### Protección de la rama principal
+
+La rama `main` está protegida para exigir la creación de un Pull Request antes de fusionar cambios.
+
+Los checks de `api`, `web` y `docker` deben completarse correctamente antes de permitir el merge. También se bloquean los force pushes para proteger el historial del repositorio.
+
+### Despliegue continuo (CD)
+
+El workflow `cd.yml` se ejecuta cuando se realiza un push a `main` o se publica un tag de versión con el formato `v*.*.*`.
+
+Después de un merge exitoso, GitHub Actions construye y publica las imágenes Docker de la API y del frontend en GitHub Container Registry (GHCR).
+
+Las imágenes publicadas son:
+
+- `ghcr.io/yosairymariagonzalez1007-crypto/cherry-scoop-api`
+- `ghcr.io/yosairymariagonzalez1007-crypto/cherry-scoop-web`
+
+### Estrategia de etiquetas
+
+Las imágenes utilizan las siguientes etiquetas:
+
+- `sha-...`: identifica el commit asociado a la imagen.
+- `latest`: identifica la última publicación de la rama principal.
+- `1.0.0`: identifica una versión específica.
+- `1.0`: identifica la versión mayor y menor.
+
+Las versiones se generan utilizando tags de Git, por ejemplo `v1.0.0`.
+
+### Secrets y variables
+
+La configuración del pipeline utiliza los mecanismos de seguridad de GitHub Actions:
+
+- `GITHUB_TOKEN`: credencial proporcionada automáticamente por GitHub para autenticar la publicación en GHCR.
+- `VITE_API_URL`: variable de repositorio utilizada durante la construcción del frontend.
+
+Las credenciales y configuraciones no se escriben directamente en los workflows ni se exponen en el repositorio.
 
 ## Estructura del proyecto
 
 ```text
 Cherry-Scoop/
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── cd.yml
 │
 ├── backend/
 │   ├── src/
@@ -129,4 +190,4 @@ Para detener los servicios y eliminar también los volúmenes de datos:
 docker compose down -v
 ```
 
-Este último comando elimina los datos persistentes almacenados
+Este último comando elimina los datos persistentes almacenados.
