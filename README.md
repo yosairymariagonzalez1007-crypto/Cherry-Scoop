@@ -1,29 +1,31 @@
-# 🍒 Cherry Scoop
+# Cherry Scoop
 ### A little scoop of happiness
 
-Cherry Scoop es una tienda web de helados desarrollada como proyecto full-stack. Su objetivo es ofrecer una experiencia digital atractiva y sencilla para explorar productos, descubrir diferentes sabores y gestionar el catálogo de la tienda. El proyecto combina una interfaz moderna con una API REST, autenticación y almacenamiento de datos, utilizando tecnologías del ecosistema JavaScript.
+Cherry Scoop es una aplicación web de comercio electrónico enfocada en la venta de helados. Fue desarrollada como un proyecto full-stack con el objetivo de implementar una plataforma que permita a los usuarios explorar productos, consultar categorías, personalizar sus pedidos y gestionar sus cuentas.
 
----
+La aplicación cuenta con un frontend desarrollado en React y un backend basado en Node.js y Express, conectado a una base de datos MongoDB mediante Mongoose.
 
-## ✨ Características
+## Características principales
 
 - Catálogo de helados y productos.
 - Organización de productos por categorías.
-- Presentación visual de sabores y productos.
-- Panel de administración para gestionar el catálogo.
-- Autenticación de usuarios mediante JWT.
+- Visualización de detalles de cada producto.
+- Carrito de compras.
+- Personalización de productos.
+- Gestión de cuentas de usuario.
+- Administración del catálogo de productos.
+- Autenticación mediante JSON Web Tokens (JWT).
 - Protección de contraseñas con Bcrypt.
 - API REST para la comunicación entre frontend y backend.
-- Almancenamiento de datos MongoDB.
-- Contenedores Docker para ejecutar la aplicación.
+- Almacenamiento de información en MongoDB.
+- Ejecución de servicios mediante Docker Compose.
 - Pruebas automatizadas del backend.
 
-## 🎨 Diseño
+## Diseño
 
-Cherry Scoop utiliza una identidad visual inspirada en una heladería moderna, con una estética dulce, juvenil y atractiva.
-La experiencia está enfocada en presentar los productos de forma visual, facilitar la navegación y mantener una interfaz intuitiva.
+La interfaz de Cherry Scoop está diseñada para facilitar la navegación y la exploración del catálogo. Su identidad visual utiliza una estética inspirada en las heladerías, con una presentación enfocada en los productos y una estructura sencilla para mejorar la experiencia del usuario.
 
-## 🛠️ Tecnologías utilizadas
+## Tecnologías utilizadas
 
 ### Frontend
 - React
@@ -31,8 +33,8 @@ La experiencia está enfocada en presentar los productos de forma visual, facili
 - JavaScript
 - CSS
 - React Router
-- Axios  
-- Framer Motion 
+- Axios
+- Framer Motion
 
 ### Backend
 - Node.js
@@ -49,9 +51,10 @@ La experiencia está enfocada en presentar los productos de forma visual, facili
 - Docker Compose
 - Jest
 - Supertest
-- Git y GitHub
+- Git
+- GitHub
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 Cherry-Scoop/
@@ -73,25 +76,36 @@ Cherry-Scoop/
 └── README.md
 ```
 
-## 🚀 Instalación y ejecución
+## Instalación y ejecución
 
 ### Requisitos
 
+- Git
 - Docker Desktop
 - Docker Compose
 
-### Ejecutar con Docker
+### Clonar el repositorio
 
-1. Clona el repositorio.
-2. Crea el archivo `.env` tomando como referencia `.env.example`.
-3. Configura las variables de entorno.
-4. Construye e inicia los contenedores:
+```bash
+git clone https://github.com/yosairymariagonzalez1007-crypto/Cherry-Scoop.git
+cd Cherry-Scoop
+```
+
+### Configurar las variables de entorno
+
+Crear los archivos `.env` necesarios tomando como referencia los archivos `.env.example` del proyecto.
+
+Completar las variables de configuración requeridas para el funcionamiento del backend, la conexión con MongoDB y la autenticación.
+
+### Ejecutar con Docker Compose
+
+Construir e iniciar los servicios:
 
 ```bash
 docker compose up -d --build
 ```
 
-5. Comprueba el estado de los servicios:
+Verificar el estado de los contenedores:
 
 ```bash
 docker compose ps
@@ -99,99 +113,20 @@ docker compose ps
 
 ### Acceso a la aplicación
 
-- **Frontend:** http://localhost:8080
-- **Backend:** http://localhost:3000
-- **MongoDB:** puerto interno 27017 (no expuesto al host).
+- Frontend: http://localhost:8080
+- Backend: http://localhost:3000
+- MongoDB: puerto interno 27017.
 
-### Detener los contenedores
+### Detener los servicios
 
 ```bash
 docker compose down
 ```
 
-### Detener los contenedores y eliminar los datos
+Para detener los servicios y eliminar también los volúmenes de datos:
 
 ```bash
 docker compose down -v
 ```
 
-**Importante:** este último comando elimina también el volumen de MongoDB y, por tanto, los datos almacenados.
-
-### Opción 1: Ejecutar con Docker
-
-1. Configura las variables de entorno utilizando el archivo `.env.example`.
-2. Construye e inicia los servicios:
-
-```bash
-docker compose up --build
-```
-
-3. Carga los datos iniciales:
-
-```bash
-docker compose exec backend npm run seed
-```
-
-4. Accede a la aplicación en:
-
-http://localhost:3000
-
-### Opción 2: Ejecutar en desarrollo
-
-**Backend**
-
-```bash
-cd backend
-npm install
-```
-
-Crea el archivo `.env` a partir de `backend/.env.example` y configura sus variables.
-
-Después ejecuta:
-
-```bash
-npm run seed
-npm run dev
-```
-
-**Frontend**
-
-En otra terminal:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-La aplicación estará disponible en:
-http://localhost:5173
-
-
-El frontend utiliza el proxy configurado para comunicarse con el backend en el puerto 4000.
-
-## 🧪 Pruebas
-
-Para ejecutar las pruebas automatizadas del backend:
-
-```bash
-cd backend
-npm test
-```
-
-Es necesario configurar `MONGO_URI_TEST` con una base de datos de prueba.
-
-## 🔐 Seguridad
-
-- Las contraseñas se protegen utilizando Bcrypt.
-- La autenticación utiliza JSON Web Tokens.
-- Las rutas administrativas cuentan con protección de acceso.
-- Las credenciales y secretos se configuran mediante variables de entorno.
-
-----
-
-## 👩‍💻 Autora
-
-Proyecto desarrollado por **Yosairy Almonte**.
-
-**Cherry Scoop — A little scoop of happiness.** 🍒
+Este último comando elimina los datos persistentes almacenados
