@@ -1,9 +1,12 @@
+
 services:
   mongo:
     image: mongo:7
     restart: unless-stopped
-    volumes: [mongo-data:/data/db]
-
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s
@@ -19,18 +22,22 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@cherryscoop.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
-    depends_on: 
+    depends_on:
       mongo:
         condition: service_healthy
-    ports: ["3000:3000"]
+    ports:
+      - "3000:3000"
+
   frontend:
-    build: 
+    build:
       context: ./frontend
       args:
         VITE_API_URL: ${VITE_API_URL:-/api}
     restart: unless-stopped
-    depends_on: 
+    depends_on:
       - backend
-    ports: ["8080:80"]
+    ports:
+      - "8080:80"
+
 volumes:
   mongo-data:

@@ -1,30 +1,132 @@
-const Order = require('../models/Order'), Product = require('../models/Product'), w = require('../utils/wrap'), err = require('../utils/httpError');
+const Order = require('../models/Order');
+const Product = require('../models/Product');
+const wrap = require('../utils/wrap');
+const httpError = require('../utils/httpError');
 const { customPrice, valid } = require('../utils/pricing');
-exports.create = w(async (q, r) => {
-  const { items, delivery } = q.body;
-  if (!Array.isArray(items) || !items.length) throw err(400, 'El carrito está vacío');
-  if (!delivery?.name || !delivery?.phone) throw err(400, 'Falta el nombre o el teléfono');
-  if (delivery.mode === 'Entrega a domicilio' && !delivery.address) throw err(400, 'Escribe la dirección de entrega');
-  const out = [];
-  for (const i of items) {
-    const qty = Math.max(1, Math.min(50, Math.floor(i.qty) || 1));
-    if (i.custom) {
-      if (!valid(i.custom)) throw err(400, 'Personalización inválida');
-      out.push({ name: 'Helado personalizado', desc: String(i.desc || '').slice(0, 300), price: customPrice(i.custom), qty });
-    } else {
-      const p = await Product.findById(i.product);
-      if (!p || !p.available) throw err(400, `${i.name || 'Un producto'} ya no está disponible`);
-      const extra = p.sizes.find((s) => s.name === i.size)?.extra || 0;
-      out.push({ product: p._id, name: p.name, desc: i.size || '', price: +(p.price * (1 - p.discount / 100) + extra).toFixed(2), qty });
-    }
+
+// Crear un pedido
+exports.create = wrap(async (req, res) => {
+  const { items, delivery } = req.body;
+
+  // Validar los productos del carrito
+  if (!Array.isArray(items) || !items.length) {
+    throw httpError(400, 'El carrito está vacío');
   }
-  const subtotal = out.reduce((a, x) => a + x.price * x.qty, 0);
-  r.status(201).json(await Order.create({ user: q.user._id, items: out, subtotal, total: subtotal, delivery }));
+
+  // Validar los datos de entrega
+  if (!delivery?.name || !delivery?.phone) {
+    throw httpError(400, 'Falta el nombre o el teléfono');
+  }
+
+  if (
+    delivery.mode === 'Entrega a domicilio' &&
+    !delivery.address
+  ) {
+    throw httpError(400, 'Escribe la dirección de entrega');
+  }
+
+  const orderItems = [];
+
+  // Procesar cada producto del pedido
+  for (const item of items) {
+    const qty = Math.max(
+      1,
+      Math.min(50, Math.floor(item.qty) || 1)
+    );
+
+    // Procesar helados personalizados
+    if (item.custom) {
+      if (!valid(item.custom)) {
+        throw httpError(400, 'Personalización inválida');
+      }
+
+      orderItems.push({
+        name: 'Helado personalizado',
+        desc: String(item.desc || '').slice(0, 300),
+        price: customPrice(item.custom),
+        qty,
+      });
+
+      continue;
+    }
+
+    // Buscar y verificar el producto
+    const product = await Product.findById(item.product);
+
+    if (!product || !product.available) {
+      throw httpError(
+        400,
+        `${item.name || 'Un producto'} ya no está disponible`
+      );
+    }
+
+    // Calcular el precio según el tamaño seleccionado
+    const extra =
+      product.sizes.find((size) => size.name === item.size)?.extra || 0;
+    const price = +(
+      product.price * (1 - product.discount / 100) + extra
+    ).toFixed(2);
+
+    orderItems.push({
+      product: product._id,
+      name: product.name,
+      desc: item.size || '',
+      price,
+      qty,
+    });
+  }
+
+  // Calcular el total del pedido
+  const subtotal = orderItems.reduce(
+    (total, item) => total + item.price * item.qty,
+    0
+  );
+
+  // Guardar el pedido en la base de datos
+  const order = await Order.create({
+    user: req.user._id,
+    items: orderItems,
+    subtotal,
+    total: subtotal,
+    delivery,
+  });
+
+  res.status(201).json(order);
 });
-exports.mine = w(async (q, r) => r.json(await Order.find({ user: q.user._id }).sort('-createdAt')));
-exports.all = w(async (q, r) => r.json(await Order.find().populate('user', 'name email').sort('-createdAt')));
-exports.setStatus = w(async (q, r) => {
-  if (!Order.STATUS.includes(q.body.status)) throw err(400, 'Estado inválido');
-  const o = await Order.findByIdAndUpdate(q.params.id, { status: q.body.status }, { new: true });
-  if (!o) throw err(404, 'Pedido no encontrado'); r.json(o);
+
+// Obtener los pedidos del usuario autenticado
+exports.mine = wrap(async (req, res) => {
+  const orders = await Order.find({
+    user: req.user._id,
+  }).sort('-createdAt');
+
+  res.json(orders);
+});
+
+// Obtener todos los pedidos (administrador)
+exports.all = wrap(async (req, res) => {
+  const orders = await Order.find()
+    .populate('user', 'name email')
+    .sort('-createdAt');
+
+  res.json(orders);
+});
+
+// Actualizar el estado de un pedido
+exports.setStatus = wrap(async (req, res) => {
+  if (!Order.STATUS.includes(req.body.status)) {
+    throw httpError(400, 'Estado inválido');
+  }
+
+  const order = await Order.findByIdAndUpdate(
+    req.params.id,
+    { status: req.body.status },
+    { new: true }
+  );
+
+  if (!order) {
+    throw httpError(404, 'Pedido no encontrado');
+  }
+
+  res.json(order);
 });

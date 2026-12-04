@@ -1,3 +1,9 @@
-const r = require('express').Router(), c = require('../controllers/auth'), { protect } = require('../middlewares/auth');
-r.post('/register', c.register); r.post('/login', c.login); r.get('/me', protect, c.me);
-module.exports = r;
+const router = require('express').Router();
+const authController = require('../controllers/auth');
+const { protect } = require('../middlewares/auth');
+
+router.post('/register', authController.register);
+router.post('/login', authController.login);
+router.get('/me', protect, authController.me);
+
+module.exports = router;

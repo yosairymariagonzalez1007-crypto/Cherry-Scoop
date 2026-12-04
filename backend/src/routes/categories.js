@@ -1,4 +1,20 @@
-const r = require('express').Router(), c = require('../controllers/crud')(require('../models/Category'), { sort: 'name' }), { protect, admin } = require('../middlewares/auth');
-r.get('/', c.list); r.get('/:id', c.get);
-r.post('/', protect, admin, c.create); r.put('/:id', protect, admin, c.update); r.delete('/:id', protect, admin, c.remove);
-module.exports = r;
+const express = require('express');
+const Category = require('../models/Category');
+const { protect, admin } = require('../middlewares/auth');
+const createCrud = require('../controllers/crud');
+const router = express.Router();
+
+// Configurar las operaciones CRUD de categorías
+const categoryController = createCrud(Category, {
+  sort: 'name',
+});
+
+router.get('/', categoryController.list);
+router.get('/:id', categoryController.get);
+
+// Rutas protegidas: solo administradores
+router.post('/', protect, admin, categoryController.create);
+router.put('/:id', protect, admin, categoryController.update);
+router.delete('/:id', protect, admin, categoryController.remove);
+
+module.exports = router;

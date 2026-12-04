@@ -1,12 +1,48 @@
-const r = require('express').Router(), Product = require('../models/Product'), { protect, admin } = require('../middlewares/auth');
-const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const c = require('../controllers/crud')(Product, { pop: 'category', filter: (q) => {
-  const f = {};
-  if (q.query.category) f.category = q.query.category;
-  if (q.query.q) f.name = new RegExp(esc(String(q.query.q)), 'i');
-  if (q.query.promo) f.discount = { $gt: 0 };
-  return f;
-} });
-r.get('/', c.list); r.get('/:id', c.get);
-r.post('/', protect, admin, c.create); r.put('/:id', protect, admin, c.update); r.delete('/:id', protect, admin, c.remove);
-module.exports = r;
+const express = require('express');
+const Product = require('../models/Product');
+const { protect, admin } = require('../middlewares/auth');
+const createCrud = require('../controllers/crud');
+const router = express.Router();
+
+// Evitar que los caracteres especiales alteren la búsqueda
+const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Configurar las operaciones CRUD de productos
+const productController = createCrud(Product, {
+  pop: 'category',
+
+  filter: (req) => {
+    const filters = {};
+
+    // Filtrar por categoría
+    if (req.query.category) {
+      filters.category = req.query.category;
+    }
+
+    // Buscar productos por nombre
+    if (req.query.q) {
+      filters.name = new RegExp(
+        escapeRegex(String(req.query.q)),
+        'i'
+      );
+    }
+
+    // Mostrar productos en promoción
+    if (req.query.promo) {
+      filters.discount = { $gt: 0 };
+    }
+
+    return filters;
+  },
+});
+
+router.get('/', productController.list);
+router.get('/:id', productController.get);
+
+// Rutas protegidas: solo administradores
+router.post('/', protect, admin, productController.create);
+router.put('/:id', protect, admin, productController.update);
+router.delete('/:id', protect, admin, productController.remove);
+
+module.exports = router;
