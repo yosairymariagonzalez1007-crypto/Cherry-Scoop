@@ -4,9 +4,6 @@ import Img from './Img.jsx';
 import { useCart } from '../context/Cart.jsx';
 import { money, unit } from '../utils/format.js';
 
-
-// TARJETA DE CARGA (SKELETON)
-
 export const Skel = () => (
   <div className="card skel" aria-hidden="true">
     <div className="ph-wrap" />
@@ -18,8 +15,6 @@ export const Skel = () => (
     </div>
   </div>
 );
-
-// TARJETA DE PRODUCTO
 
 export default function ProductCard({ p, i = 0 }) {
   const { add } = useCart();

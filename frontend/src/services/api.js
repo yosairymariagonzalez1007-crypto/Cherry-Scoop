@@ -1,6 +1,5 @@
 import axios from 'axios';
 
-// Configuración principal de la API
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
   headers: {
@@ -9,7 +8,6 @@ const api = axios.create({
   timeout: 10000
 });
 
-// Agregar el token de autenticación a cada solicitud
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('cs-token');
 
@@ -20,7 +18,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Obtener mensajes de error del servidor
 export const errMsg = (error) => {
   if (error.response) {
     return error.response.data?.message ||

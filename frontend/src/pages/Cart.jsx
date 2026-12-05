@@ -8,13 +8,8 @@ import { useAuth } from '../context/Auth.jsx';
 import { money } from '../utils/format.js';
 
 export default function Cart() {
-
- //datos del carrito y del usuario
-
   const { items, setQty, total, clear } = useCart();
   const { user } = useAuth();
-
- //datos del pedido y sus estados
 
   const [f, setF] = useState({
     mode: 'Recoger en tienda',
@@ -26,8 +21,6 @@ export default function Cart() {
   const [err, setErr] = useState('');
   const [done, setDone] = useState(null);
 
-  //enviar y confirmar el pedido 
-
   const order = async (e) => {
     e.preventDefault();
     setErr('');
@@ -35,15 +28,10 @@ export default function Cart() {
     try {
       const r = await api.post('/orders', {
         items: items.map(
-          ({ product, name, desc, size, qty, custom }) => ({
-            product,
-            name,
-            desc,
-            size,
-            qty,
-            custom
-          })
+          ({ product, name, desc, size, qty, custom }) => ({ product, name, desc, size, qty, custom })
+
         ),
+
         delivery: f
       });
 
@@ -55,7 +43,6 @@ export default function Cart() {
     }
   };
 
-  //mostrar mensaje de pedido confirmado
   if (done) {
     return (
       <section
@@ -102,19 +89,16 @@ export default function Cart() {
         {items.map((x) => (
           <div className="it" key={x.key}>
 
-        //img de el producto
             <div className="ph-wrap">
               <Img src={x.image} alt={x.name} />
             </div>
 
-            //nombre, descripcion y cantidad del producto
             <div>
               <b>{x.name}</b>
               <br />
 
               <small>{x.desc}</small>
 
-              //botones para aumentar, disminuir o eliminar el producto del carrito
               <div className="qty">
                 <button
                   aria-label="Quitar uno"
@@ -145,7 +129,6 @@ export default function Cart() {
               </div>
             </div>
 
-            //precio del producto
             <span className="price">
               {money(x.qty * x.price)}
             </span>
@@ -193,7 +176,6 @@ export default function Cart() {
               <option>Entrega a domicilio</option>
             </select>
 
-            //nombre del cliente
             <input
               required
               placeholder="Nombre"

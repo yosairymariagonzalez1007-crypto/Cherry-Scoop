@@ -7,18 +7,14 @@ import { useCart } from '../context/Cart.jsx';
 import { money, unit } from '../utils/format.js';
 
 export default function Product() {
-
-  //obtener el id del producto y la funcion para agregar al carrito
   const { id } = useParams();
   const { add } = useCart();
 
-  //datos del producto y estados de la pagina
   const [p, setP] = useState(null);
   const [rel, setRel] = useState([]);
   const [s, setS] = useState(0);
   const [fail, setFail] = useState(false);
 
-  //cargar los detalles del producto
   useEffect(() => {
     setP(null);
     setFail(false);
@@ -27,7 +23,6 @@ export default function Product() {
       .then((r) => {
         setP(r.data);
 
-        //buscar otros productos de la misma categoria
         api.get('/products', {
           params: { category: r.data.category?._id }
         }).then((x) => {
@@ -37,7 +32,6 @@ export default function Product() {
       .catch(() => setFail(true));
   }, [id]);
 
-  //mostrar mensaje si no se encuentra el producto
   if (fail) return (
     <section className="sec in">
       <h1>No encontramos este producto</h1>
@@ -45,21 +39,18 @@ export default function Product() {
     </section>
   );
 
-  //mostrar mensaje mientras carga el producto
   if (!p) return (
     <section className="sec in">
       <p>Cargando…</p>
     </section>
   );
 
-  //calcular el precio segun el tamaño seleccionado
   const size = p.sizes?.[s];
   const price = unit(p) + (size?.extra || 0);
 
   return (
     <section className="sec in">
 
-      //enlace para volver al catalogo
       <p>
         <Link to="/catalogo">← Catálogo</Link>
       </p>
@@ -69,7 +60,6 @@ export default function Product() {
           <Img src={p.image} alt={p.name} />
         </div>
 
-        //informacion del producto
         <div>
           <h1>{p.name}</h1>
           <p>{p.description}</p>
@@ -85,7 +75,6 @@ export default function Product() {
               : 'consulta en tienda'}
           </p>
 
-          //opciones de tamaño del producto
           <div className="ctrl">
             <b>Tamaño</b>
             <div className="opts">
@@ -102,7 +91,6 @@ export default function Product() {
             </div>
           </div>
 
-          //mostrar precio y agregar al carrito
           <p className="price" style={{ fontSize: '1.8rem' }}>
             {money(price)}
           </p>

@@ -10,7 +10,6 @@ export default function Info({ about }) {
   });
   const [m, setM] = useState(null);
 
-  //enviar mensaje de contacto
   const send = async (e) => {
     e.preventDefault();
 
@@ -32,7 +31,6 @@ export default function Info({ about }) {
     }
   };
 
-  //mostrar informacion sobre la empresa
   if (about) return (
     <section className="sec in two">
       <div>
@@ -64,7 +62,6 @@ export default function Info({ about }) {
     </section>
   );
 
-  //mostrar informacion de contacto y formulario
   return (
     <section className="sec in two">
       <div>

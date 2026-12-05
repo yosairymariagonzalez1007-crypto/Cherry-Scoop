@@ -17,7 +17,6 @@ export default function Account() {
   const [err, setErr] = useState('');
   const [orders, setOrders] = useState([]);
 
-  //cargar pedidos del usuario
   useEffect(() => {
     if (user) {
       api.get('/orders/mine')
@@ -26,7 +25,7 @@ export default function Account() {
     }
   }, [user]);
 
-//inicio de secion o registro
+
   const go = async (e) => {
     e.preventDefault();
     setErr('');
@@ -38,7 +37,6 @@ export default function Account() {
     }
   };
 
-  //informacion y pedidos del usuario
   if (user) {
     return (
       <section className="sec in">
@@ -58,7 +56,6 @@ export default function Account() {
           </button>
         </p>
 
-        //historial de pedidos 
         <h2>Mis pedidos</h2>
         {!orders.length ? (
           <p>
@@ -101,8 +98,7 @@ export default function Account() {
       </section>
     );
   }
-
-  //formulario de inicio de sesion o registro
+   
   return (
     <section className="sec in">
 
@@ -153,12 +149,12 @@ export default function Account() {
           </p>
         )}
 
-        //boton principal de enviar formulario
+        {/* BOTONES */}
         <button className="btn">  
           {reg ? 'Crear cuenta' : 'Entrar'}
         </button>
 
-        // boton para pasar de iniciar sesion a crear cuenta
+        
         <button
           type="button"
           className="chip"

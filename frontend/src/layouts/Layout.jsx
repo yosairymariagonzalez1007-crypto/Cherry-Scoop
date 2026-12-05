@@ -1,20 +1,18 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/Auth.jsx';
 import { useCart } from '../context/Cart.jsx';
 
-// Enlaces principales de navegación
 const links = [
   ['/', 'Inicio'],
-  ['/catalogo', 'Catálogo'],
-  ['/personaliza', 'Personaliza tu helado'],
+  ['/catalogo', 'Nuestros helados'],
+  ['/personaliza', 'Personaliza'],
   ['/promociones', 'Promociones'],
   ['/nosotros', 'Nosotros'],
   ['/contacto', 'Contacto'],
 ];
 
-// Clase para identificar la ruta activa
 const cls = ({ isActive }) => (isActive ? 'on' : '');
 
 export default function Layout({ children }) {
@@ -24,19 +22,27 @@ export default function Layout({ children }) {
 
   return (
     <>
-      {/* Decoración superior */}
-      <div className="awning" aria-hidden="true" />
-
-      {/* Encabezado y navegación */}
       <header className="hd">
-        <div className="in">
+        <div className="in header-inner">
 
-          {/* Logo de la tienda */}
-          <Link to="/" className="logo">
-             Cherry Scoop
+          {/* Logo */}
+          <Link
+            to="/"
+            className="logo"
+            aria-label="Cherry Scoop, inicio"
+            onClick={() => setOpen(false)}
+          >
+            <span className="logo-fruit" aria-hidden="true">
+              🍒
+            </span>
+            <span>
+              Cherry
+              <br />
+              Scoop
+            </span>
           </Link>
 
-          {/* Botón del menú móvil */}
+          {/* Menú móvil */}
           <button
             className="burger"
             type="button"
@@ -48,63 +54,76 @@ export default function Layout({ children }) {
             {open ? '✕' : '☰'}
           </button>
 
-          {/* Navegación principal */}
-          <nav
-            id="menu-principal"
-            className={open ? 'nav open' : 'nav'}
-            onClick={() => setOpen(false)}
-            aria-label="Principal"
-          >
-            {links.map(([to, text]) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={to === '/'}
-                className={cls}
-              >
-                {text}
-              </NavLink>
-            ))}
+          {/* Navegación */}
+          <AnimatePresence>
+            <nav
+              id="menu-principal"
+              className={open ? 'nav open' : 'nav'}
+              aria-label="Navegación principal"
+              onClick={() => setOpen(false)}
+            >
+              {links.map(([to, text]) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={to === '/'}
+                  className={cls}
+                >
+                  {text}
+                </NavLink>
+              ))}
+            </nav>
+          </AnimatePresence>
 
-            {/* Acceso al carrito */}
-            <NavLink to="/carrito" className={cls}>
-              Carrito{' '}
+          {/* Acciones */}
+          <div className="header-actions">
+            <NavLink to="/carrito" className="cart-link">
+              ♡ Carrito (
               <motion.b
                 key={count}
-                className="cnt"
-                initial={{ scale: 1.6 }}
+                initial={{ scale: 1.5 }}
                 animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 400 }}
               >
                 {count}
               </motion.b>
+              )
             </NavLink>
 
-            {/* Acceso a la cuenta */}
-            <NavLink to="/cuenta" className={cls}>
+            <NavLink to="/cuenta" className="account-link">
               {user?.name?.trim()?.split(/\s+/)[0] || 'Mi cuenta'}
             </NavLink>
-          </nav>
+          </div>
         </div>
       </header>
 
-      {/* Contenido de cada página */}
+      {/* Contenido */}
       <main>{children}</main>
 
       {/* Pie de página */}
       <footer className="ft">
-        <div className="in">
+        <div className="in footer-inner">
+
+          <Link to="/" className="footer-logo">
+            <span aria-hidden="true">🍒</span>
+            Cherry Scoop
+          </Link>
+
           <p className="script">
-            Una pequeña porción de felicidad, creada con mucho amor por Yosi ♡
+            Una pequeña porción de felicidad,
+            creada con mucho amor ♡
           </p>
 
-          <p>© 2026 Cherry Scoop · Heladería artesanal</p>
-
-          <p className="fl">
+          <div className="fl">
             {links.map(([to, text]) => (
               <Link key={to} to={to}>
                 {text}
               </Link>
             ))}
+          </div>
+
+          <p>
+            © 2026 Cherry Scoop · Heladería artesanal
           </p>
         </div>
       </footer>

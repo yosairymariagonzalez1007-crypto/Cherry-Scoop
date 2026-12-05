@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -5,180 +6,317 @@ import api from '../services/api';
 import ProductCard, { Skel } from '../components/ProductCard.jsx';
 import Img from '../components/Img.jsx';
 
-//testimonios de ejemplo
 const TESTI = [
   ['Mariela', 'El sundae de cereza es justo lo que recordaba de niña.'],
   ['Carlos', 'Armé mi helado en el personalizador y llegó igualito.'],
-  ['Joel', 'Los milkshakes son espesos de verdad. Vuelvo seguro.']
+  ['Joel', 'Los milkshakes son espesos de verdad. Vuelvo seguro.'],
 ];
 
-//pagina de inicio 
 export default function Home() {
+  const [products, setProducts] = useState(null);
+  const [categories, setCategories] = useState([]);
 
-  // productos y categorias
-  const [p, setP] = useState(null);
-  const [c, setC] = useState([]);
-
-  //cargar productos y categorias 
   useEffect(() => {
     api.get('/products')
-      .then((r) => setP(r.data))
-      .catch(() => setP([]));
+      .then((r) => setProducts(r.data))
+      .catch(() => setProducts([]));
 
     api.get('/categories')
-      .then((r) => setC(r.data))
-      .catch(() => {});
+      .then((r) => setCategories(r.data))
+      .catch(() => setCategories([]));
   }, []);
 
-  const list = (f, n) => (p ? p.filter(f).slice(0, n) : null);
-  const show = (l) => (
-    l
-      ? l.map((x, i) => <ProductCard key={x._id} p={x} i={i} />)
-      : [1, 2, 3, 4].map((k) => <Skel key={k} />)
+  const list = (filter, amount) =>
+    products ? products.filter(filter).slice(0, amount) : null;
+
+  const show = (items) => (
+    <div className="grid">
+      {items
+        ? items.map((product, index) => (
+            <ProductCard
+              key={product._id}
+              p={product}
+              i={index}
+            />
+          ))
+        : [1, 2, 3, 4].map((key) => <Skel key={key} />)}
+    </div>
   );
 
   return (
     <>
-      //portada de la pagina de inicio con imagen y botones
-      <section className="hero">
-        <Img
-          className="hero-img"
-          src="/images/hero.jpg"
-          alt="Helados artesanales de Cherry Scoop"
-        />
+      {/* PORTADA PRINCIPAL */}
+      <section className="home-hero">
+        <div className="hero-blob hero-blob-one" aria-hidden="true" />
+        <div className="hero-blob hero-blob-two" aria-hidden="true" />
 
-        <div className="in">
-          <motion.h1
+        <span className="floating-cherry cherry-one" aria-hidden="true">
+          🍒
+        </span>
+        <span className="floating-cherry cherry-two" aria-hidden="true">
+          🍒
+        </span>
+
+        <div className="in home-hero-inner">
+          <motion.div
+            className="hero-copy"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
           >
-            Cherry Scoop
-          </motion.h1>
+            <span className="eyebrow">
+              HECHO CON AMOR Y MUCHO SABOR
+            </span>
 
-          <p className="script">A little scoop of happiness.</p>
+            <h1>
+              Un poquito de <em>dulzura</em> cambia todo.
+            </h1>
 
-          <p>
-            Helados artesanales con el encanto de las heladerías de los años 50.
-            Elige un sabor de la casa o arma el tuyo.
-          </p>
+            <p>
+              Momentos especiales merecen sabores extraordinarios.
+              Descubre tu nuevo helado favorito en Cherry Scoop.
+            </p>
 
-      //botones para ver el catalogo o personalizar un helado
-          <p>
-            <Link className="btn" to="/catalogo">
-              Ver todos los sabores
-            </Link>
+            <div className="hero-actions">
+              <Link className="btn" to="/catalogo">
+                Explorar sabores <span aria-hidden="true">→</span>
+              </Link>
 
-            <Link
-              className="btn alt"
-              style={{ color: '#F6EAD5', borderColor: '#F6EAD5' }}
-              to="/personaliza"
-            >
-              Personaliza tu helado
-            </Link>
-          </p>
+              <Link className="btn alt" to="/nosotros">
+                Nuestra historia
+              </Link>
+            </div>
+
+            <div className="hero-note">
+              <span aria-hidden="true">🍒</span>
+              Un mundo de sabores en cada scoop.
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="hero-art"
+            initial={{ opacity: 0, scale: 0.92, x: 20 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.12 }}
+          >
+            <div className="hero-art-circle" />
+
+            <Img
+              className="hero-scoop"
+              src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1100&q=90"
+              alt="Helado artesanal servido en cono"
+            />
+
+            <div className="sweet-bubble">
+              Sweet
+              <br />
+              <i>moments ♡</i>
+            </div>
+
+            <div className="love-card">
+              <span aria-hidden="true">🍓</span>
+              <div>
+                <strong>Made with love</strong>
+                <small>
+                  Siempre fresco,
+                  <br />
+                  siempre delicioso
+                </small>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-     //sabores destacados
-      <section className="sec in">
-        <h2>Sabores destacados</h2>
-        <div className="grid">
-          {show(list((x) => x.isNew || x.popular, 4))}
+      {/* BENEFICIOS */}
+      <div className="promise-strip">
+        <div className="in promise-inner">
+          <span><b>🍓</b> Ingredientes seleccionados</span>
+          <i />
+          <span><b>🧁</b> Textura cremosa</span>
+          <i />
+          <span><b>♡</b> Hecho para disfrutar</span>
+        </div>
+      </div>
+
+      {/* SABORES DESTACADOS */}
+      <section className="sec in home-flavors">
+        <div className="section-heading">
+          <span className="eyebrow">NUESTRO PEQUEÑO PARAÍSO</span>
+          <h2>
+            Sabores que <em>enamoran.</em>
+          </h2>
+          <p>
+            Encuentra esa combinación que hace tu día más dulce.
+          </p>
+        </div>
+
+        {categories.length > 0 && (
+          <div className="home-categories">
+            <Link to="/catalogo" className="active">
+              Todos
+            </Link>
+
+            {categories.slice(0, 5).map((category) => (
+              <Link
+                key={category._id}
+                to={`/catalogo?cat=${category._id}`}
+              >
+                {category.name}
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {show(list((product) => product.isNew || product.popular, 4))}
+
+        <div className="center-action">
+          <Link className="btn alt" to="/catalogo">
+            Ver todos los sabores <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
-      //categorias de productos
-      <section className="sec in">
-        <h2>Categorías</h2>
+      {/* CATEGORÍAS */}
+      <section className="sec in home-category-section">
+        <div className="section-heading">
+          <span className="eyebrow">DESCUBRE TU FAVORITO</span>
+          <h2>Nuestros <em>mundos de sabor.</em></h2>
+          <p>Hay algo delicioso para cada antojo.</p>
+        </div>
+
         <div className="cats">
-          {c.map((x) => (
-            <Link key={x._id} to={`/catalogo?cat=${x._id}`}>
-              {x.name}
+          {categories.map((category) => (
+            <Link
+              key={category._id}
+              to={`/catalogo?cat=${category._id}`}
+            >
+              {category.name}
             </Link>
           ))}
         </div>
       </section>
 
-      //promociones
-      <section className="band">
+      {/* PROMOCIONES */}
+      <section className="band home-promotions">
         <div className="sec in">
-          <h2>Promociones</h2>
-          <div className="grid">
-            {show(list((x) => x.discount > 0, 3))}
+          <div className="section-heading">
+            <span className="eyebrow">UN ANTOJITO EXTRA</span>
+            <h2>Promociones <em>irresistibles.</em></h2>
+            <p>Un poquito más de dulzura nunca está de más.</p>
           </div>
-          <p>
+
+          {show(list((product) => product.discount > 0, 3))}
+
+          <div className="center-action">
             <Link className="btn" to="/promociones">
-              Ver todas las promociones
+              Ver todas las promociones →
             </Link>
-          </p>
+          </div>
         </div>
       </section>
 
-      //seccion sobre la historia de la heladeria
-      <section className="sec in two">
-        <div>
-          <h2>Hecho a mano, bola por bola</h2>
-          <p>
-            Cada tanda se prepara en pequeñas cantidades con ingredientes
-            frescos. Sin prisas y con una cereza encima.
-          </p>
+      {/* HISTORIA DE CHERRY SCOOP */}
+      <section className="home-story">
+        <div className="in story-inner">
+          <div className="story-photo-wrap">
+            <Img
+              src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=900&q=85"
+              alt="Helado artesanal con toppings"
+            />
 
-          <Link className="btn alt" to="/nosotros">
-            Conoce nuestra historia
-          </Link>
+            <span className="story-sticker">
+              Un scoop
+              <br />
+              de felicidad ♡
+            </span>
+          </div>
+
+          <div className="story-copy">
+            <span className="eyebrow">
+              UN POQUITO DE MAGIA EN CADA BOLA
+            </span>
+
+            <h2>
+              Pequeños momentos, <em>grandes sonrisas.</em>
+            </h2>
+
+            <p>
+              Creamos helados para compartir, celebrar y convertir
+              cualquier día en una ocasión especial. Cada sabor está
+              preparado para regalarte un momento delicioso.
+            </p>
+
+            <Link className="btn" to="/nosotros">
+              Conoce nuestra historia →
+            </Link>
+          </div>
         </div>
-
-        <Img
-          src="/images/artesanal.jpg"
-          alt="Preparación artesanal de helado"
-          className="ph-wrap"
-        />
       </section>
 
-      //productos populares
-      <section className="sec in">
-        <h2>Productos populares</h2>
-        <div className="grid">
-          {show(list((x) => x.popular, 4))}
+      {/* PRODUCTOS POPULARES */}
+      <section className="sec in home-popular">
+        <div className="section-heading">
+          <span className="eyebrow">LOS FAVORITOS DE TODOS</span>
+          <h2>Un antojo <em>irresistible.</em></h2>
+          <p>Los sabores que siempre sacan una sonrisa.</p>
         </div>
+
+        {show(list((product) => product.popular, 4))}
       </section>
 
-      <section className="band">
+      {/* TESTIMONIOS */}
+      <section className="band home-reviews">
         <div className="sec in">
-          <h2>Lo que dicen nuestros clientes</h2>
+          <div className="section-heading">
+            <span className="eyebrow">PALABRAS DULCES</span>
+            <h2>Lo dicen nuestros clientes ♡</h2>
+          </div>
 
           <div className="grid">
-            {TESTI.map(([n, t]) => (
+            {TESTI.map(([name, quote]) => (
               <blockquote
-                key={n}
-                className="card card-b"
-                style={{ margin: 0 }}
+                key={name}
+                className="card card-b review-card"
               >
-                <p>“{t}”</p>
-                <b>{n}</b>
+                <div
+                  className="review-stars"
+                  aria-label="5 de 5 estrellas"
+                >
+                  ★★★★★
+                </div>
+
+                <p>“{quote}”</p>
+                <b>{name}</b>
               </blockquote>
             ))}
           </div>
 
-          <p style={{ fontSize: '.8rem' }}>
+          <p className="review-disclaimer">
             Testimonios de ejemplo: reemplázalos por reseñas reales.
           </p>
         </div>
       </section>
 
-      //seccion para personalizar un helado
-      <section
-        className="sec in promo"
-        style={{ textAlign: 'center', borderRadius: 18 }}
-      >
-        <h2>¿Y si armas el tuyo?</h2>
+      {/* INVITACIÓN A PERSONALIZAR */}
+      <section className="in home-cta">
+        <span className="cta-cherry" aria-hidden="true">🍒</span>
+
+        <span className="eyebrow">
+          TU PRÓXIMO FAVORITO TE ESPERA
+        </span>
+
+        <h2>
+          ¿Listo para algo <em>delicioso?</em>
+        </h2>
+
         <p>
-          Cono o vaso, tus sabores, tus toppings. El precio se actualiza
-          mientras eliges.
+          Elige tus sabores, agrega tus toppings y crea un helado
+          tan único como tú.
         </p>
 
         <Link className="btn" to="/personaliza">
-          Personaliza tu helado
+          Crear mi helado →
         </Link>
       </section>
     </>

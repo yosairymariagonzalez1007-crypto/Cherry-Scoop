@@ -8,8 +8,6 @@ export default function Catalog({ promo }) {
   const [sp, setSp] = useSearchParams();
   const cat = sp.get('cat') || 'all';
 
-//estados de los productos, categorias, busqueda, orden y disponibilidad
-
   const [p, setP] = useState(null);
   const [c, setC] = useState([]);
   const [q, setQ] = useState('');
@@ -17,7 +15,6 @@ export default function Catalog({ promo }) {
   const [avail, setAvail] = useState(false);
   const [fail, setFail] = useState(false);
 
- //cargar productos y categorias desde la API
   useEffect(() => {
     api.get('/products', {
       params: promo ? { promo: 1 } : {}
@@ -31,7 +28,6 @@ export default function Catalog({ promo }) {
 
   }, [promo]);
 
-  //filtrar productos por categoria, disponibilidad y busqueda
   let l = (p || []).filter((x) =>
     (cat === 'all' || x.category?._id === cat) &&
     (!avail || x.available) &&
@@ -39,8 +35,6 @@ export default function Catalog({ promo }) {
       .toLowerCase()
       .includes(q.trim().toLowerCase())
   );
-
- //organizar productos por orden seleccionado
 
   l = [...l].sort((a, b) =>
     sort === 'asc'
@@ -56,7 +50,6 @@ export default function Catalog({ promo }) {
     <section className="sec in">
       <h1>{promo ? 'Promociones' : 'Catálogo'}</h1>
 
-      //filtro de categorias
       <div
         className="bar"
         role="group"
@@ -82,9 +75,8 @@ export default function Catalog({ promo }) {
         ))}
 
       </div>
-      //barra de busqueda, orden y disponibilidad
+   
       <div className="bar">
-        //barra de busqueda
 
         <input
           type="search"
@@ -93,8 +85,6 @@ export default function Catalog({ promo }) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-
-        //ordenar productos por popularidad, novedades o precio
 
         <select
           aria-label="Ordenar"
@@ -107,7 +97,6 @@ export default function Catalog({ promo }) {
           <option value="desc">Precio: mayor a menor</option>
         </select>
 
-        // mostrar solo productos disponibles
         <label>
           <input
             type="checkbox"
@@ -120,7 +109,6 @@ export default function Catalog({ promo }) {
 
       </div>
 
-      //mensaje de error si no se pudieron cargar los productos
       {fail && (
         <p className="err">
           No pudimos cargar los productos. Revisa que el servidor esté
