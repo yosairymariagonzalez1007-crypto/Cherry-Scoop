@@ -1,5 +1,25 @@
-
 require('dotenv').config();
+
+const requiredEnv = [
+  'MONGO_URI',
+  'JWT_SECRET',
+  'ADMIN_EMAIL',
+  'ADMIN_PASSWORD',
+];
+
+const missingEnv = requiredEnv.filter(
+  (key) => !process.env[key]?.trim()
+);
+
+if (missingEnv.length > 0) {
+  console.error(JSON.stringify({
+    level: 'error',
+    message: 'Faltan variables de entorno obligatorias',
+    missing: missingEnv,
+  }));
+
+  process.exit(1);
+}
 
 const app = require('./app');
 const connect = require('./config/db');
@@ -8,17 +28,11 @@ const bcrypt = require('bcryptjs');
 
 const port = process.env.PORT || 3000;
 
-// Crear o actualizar el administrador
 async function createAdmin() {
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
 
-  if (!email || !password) {
-    throw new Error('Faltan ADMIN_EMAIL o ADMIN_PASSWORD');
-  }
-
   const hashedPassword = await bcrypt.hash(password, 10);
-
   const existingAdmin = await User.findOne({ email });
 
   if (existingAdmin) {
@@ -32,7 +46,10 @@ async function createAdmin() {
       }
     );
 
-    console.log('Administrador actualizado correctamente');
+    console.log(JSON.stringify({
+      level: 'info',
+      message: 'Administrador actualizado correctamente',
+    }));
     return;
   }
 
@@ -43,24 +60,31 @@ async function createAdmin() {
     role: 'admin',
   });
 
-  console.log('Administrador creado correctamente');
+  console.log(JSON.stringify({
+    level: 'info',
+    message: 'Administrador creado correctamente',
+  }));
 }
 
-// Verificar configuración e iniciar servidor
 async function startServer() {
-  if (!process.env.JWT_SECRET) {
-    throw new Error('Falta JWT_SECRET en el entorno');
-  }
-
   await connect();
   await createAdmin();
 
   app.listen(port, () => {
-    console.log(`API Cherry Scoop en :${port}`);
+    console.log(JSON.stringify({
+      level: 'info',
+      message: 'API Cherry Scoop iniciada',
+      port,
+    }));
   });
 }
 
 startServer().catch((error) => {
-  console.error('Error al iniciar el servidor:', error);
+  console.error(JSON.stringify({
+    level: 'error',
+    message: 'Error al iniciar el servidor',
+    error: error.message,
+  }));
+
   process.exit(1);
 });

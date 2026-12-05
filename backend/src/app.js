@@ -1,14 +1,54 @@
 
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || true }));
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  ...(process.env.NODE_ENV !== 'production'
+    ? ['http://localhost:5173']
+    : [])
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    callback(new Error('Origen no permitido por CORS'));
+  }
+}));
+
 app.use(express.json());
 
+// Healthcheck: comprueba la conexión con MongoDB
+app.get('/health', (req, res) => {
+  const connected = mongoose.connection.readyState === 1;
+
+  if (!connected) {
+    return res.status(503).json({
+      ok: false,
+      database: 'disconnected'
+    });
+  }
+
+  res.status(200).json({
+    ok: true,
+    database: 'connected'
+  });
+});
+
+// Compatibilidad con la ruta anterior
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true });
+  const connected = mongoose.connection.readyState === 1;
+
+  res.status(connected ? 200 : 503).json({
+    ok: connected,
+    database: connected ? 'connected' : 'disconnected'
+  });
 });
 
 // Rutas
@@ -25,7 +65,7 @@ app.use('/api', (req, res) => {
 });
 
 // Manejo de errores
-app.use((err, req, res, next) => {
+app.use((err, req, res, ) => {
   if (err.name === 'ValidationError' || err.name === 'CastError') {
     return res.status(400).json({ message: err.message });
   }
@@ -44,4 +84,3 @@ app.use((err, req, res, next) => {
 });
 
 module.exports = app;
- 
