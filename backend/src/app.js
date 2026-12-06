@@ -28,7 +28,7 @@ app.use(express.json());
 // Ruta principal
 app.get('/', (req, res) => {
   res.status(200).json({
-    message: 'Cherry Scoop API funcionando',
+    message: 'Cherry Scoop API funcionando 🍒',
     status: 'OK'
   });
 });
