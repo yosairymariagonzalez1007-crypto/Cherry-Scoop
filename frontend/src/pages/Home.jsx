@@ -293,7 +293,7 @@ export default function Home() {
           </div>
 
           <p className="review-disclaimer">
-            Testimonios de ejemplo: reemplázalos por reseñas reales.
+            Las mejores recomendaciones vienen de quienes ya nos conocen.
           </p>
         </div>
       </section>
