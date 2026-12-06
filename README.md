@@ -1,10 +1,23 @@
 # Cherry Scoop
+
 ### A little scoop of happiness
 
 ![CI](https://github.com/yosairymariagonzalez1007-crypto/Cherry-Scoop/actions/workflows/ci.yml/badge.svg?branch=main)
 ![CD](https://github.com/yosairymariagonzalez1007-crypto/Cherry-Scoop/actions/workflows/cd.yml/badge.svg?branch=main)
 
-Cherry Scoop es una aplicación web de comercio electrónico enfocada en la venta de helados. Fue desarrollada como un proyecto full-stack con el objetivo de implementar una plataforma que permita a los usuarios explorar productos, consultar categorías, personalizar sus pedidos y gestionar sus cuentas. La aplicación cuenta con un frontend desarrollado en React y un backend basado en Node.js y Express, conectado a una base de datos MongoDB mediante Mongoose.
+Cherry Scoop es una aplicación web de comercio electrónico enfocada en la venta de helados. Fue desarrollada como un proyecto full-stack con el objetivo de implementar una plataforma que permita a los usuarios explorar productos, consultar categorías, personalizar sus pedidos y gestionar sus cuentas.
+
+La aplicación cuenta con un frontend desarrollado en React y un backend basado en Node.js y Express, conectado a una base de datos MongoDB mediante Mongoose.
+
+## Aplicación desplegada
+
+Cherry Scoop se encuentra disponible en producción:
+
+- **Frontend:** https://cherry-scoop.vercel.app/
+- **Backend:** https://cherry-scoop-api.onrender.com/
+- **API Health Check:** https://cherry-scoop-api.onrender.com/health
+
+El servicio backend cuenta con un endpoint de monitoreo que permite comprobar su disponibilidad y la conexión con la base de datos.
 
 ## Características principales
 
@@ -29,6 +42,7 @@ La interfaz de Cherry Scoop está diseñada para facilitar la navegación y la e
 ## Tecnologías utilizadas
 
 ### Frontend
+
 - React
 - Vite
 - JavaScript
@@ -38,6 +52,7 @@ La interfaz de Cherry Scoop está diseñada para facilitar la navegación y la e
 - Framer Motion
 
 ### Backend
+
 - Node.js
 - Express.js
 - MongoDB
@@ -48,6 +63,7 @@ La interfaz de Cherry Scoop está diseñada para facilitar la navegación y la e
 - dotenv
 
 ### Herramientas y pruebas
+
 - Docker
 - Docker Compose
 - Jest
@@ -141,6 +157,8 @@ Cherry-Scoop/
 
 ### Requisitos
 
+Para ejecutar el proyecto localmente se necesitan las siguientes herramientas:
+
 - Git
 - Docker Desktop
 - Docker Compose
@@ -158,6 +176,8 @@ Crear los archivos `.env` necesarios tomando como referencia los archivos `.env.
 
 Completar las variables de configuración requeridas para el funcionamiento del backend, la conexión con MongoDB y la autenticación.
 
+No se deben publicar credenciales, contraseñas ni claves privadas en el repositorio.
+
 ### Ejecutar con Docker Compose
 
 Construir e iniciar los servicios:
@@ -172,13 +192,15 @@ Verificar el estado de los contenedores:
 docker compose ps
 ```
 
-### Acceso a la aplicación
+### Acceso a la aplicación local
 
-- Frontend: http://localhost:8080
-- Backend: http://localhost:3000
-- MongoDB: puerto interno 27017.
+- **Frontend:** http://localhost:8080
+- **Backend:** http://localhost:3000
+- **MongoDB:** puerto interno 27017.
 
 ### Detener los servicios
+
+Para detener los servicios:
 
 ```bash
 docker compose down
@@ -190,4 +212,35 @@ Para detener los servicios y eliminar también los volúmenes de datos:
 docker compose down -v
 ```
 
-Este último comando elimina los datos persistentes almacenados.
+**Importante:** este último comando elimina los datos persistentes almacenados en los volúmenes de Docker.
+
+## Pruebas automatizadas
+
+El proyecto incorpora herramientas de pruebas para verificar el funcionamiento de sus componentes.
+
+- Jest para la ejecución de pruebas.
+- Supertest para realizar pruebas de los endpoints de la API.
+
+Las pruebas forman parte del proceso de integración continua mediante GitHub Actions.
+
+## Monitoreo
+
+El backend cuenta con un endpoint de verificación de estado:
+
+```text
+https://cherry-scoop-api.onrender.com/health
+```
+
+Este endpoint permite comprobar la disponibilidad del servicio y el estado de conexión con MongoDB.
+
+Además, se utiliza UptimeRobot para supervisar periódicamente la disponibilidad del backend.
+
+## Repositorio
+
+El código fuente y los archivos de configuración del proyecto se encuentran disponibles en GitHub:
+
+https://github.com/yosairymariagonzalez1007-crypto/Cherry-Scoop
+
+## Autoría
+
+Proyecto desarrollado como parte de un trabajo académico, aplicando conocimientos de desarrollo web full-stack, bases de datos, contenedores, automatización e integración y despliegue continuo.
